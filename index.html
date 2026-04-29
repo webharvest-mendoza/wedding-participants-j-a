@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshua & Aira — Wedding Participants | May 2, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500&family=Lato:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --b:#6B1A2A;--b2:#541523;--b3:#3D0F1A;--bhi:#8B2A3A;
+  --bl:#F5EAED;--bl2:#EDD8DD;--bl3:#FAF3F4;
+  --g:#A07828;--gl:#C49B3C;--gp:#FBF6E9;
+  --cr:#FAF6F1;--cr2:#F3ECE5;
+  --ink:#1C0D10;--ink2:#3A1820;--mu:#7A5560;--mul:#A88090;
+  --wh:#FFFFFF;
+  --bord:rgba(107,26,42,0.15);--bordg:rgba(160,120,40,0.25);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cr);font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);min-height:100vh;font-size:16px}
+
+/* ── HERO HEADER ── */
+.hero{
+  background:var(--b3);
+  text-align:center;padding:4rem 2rem 3.2rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 90% at 15% 50%,rgba(160,120,40,.07) 0,transparent 55%),
+             radial-gradient(ellipse 70% 90% at 85% 50%,rgba(160,120,40,.06) 0,transparent 55%);
+}
+.corner{position:absolute;inset:0;pointer-events:none}
+.corner::before,.corner::after{
+  content:'';position:absolute;
+  width:64px;height:64px;border-style:solid;
+  border-color:rgba(196,155,60,.35);
+}
+.corner::before{top:20px;left:20px;border-width:1px 0 0 1px}
+.corner::after{bottom:20px;right:20px;border-width:0 1px 1px 0}
+.hero-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.eyebrow{
+  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:5px;
+  color:var(--gl);text-transform:uppercase;display:block;margin-bottom:1.3rem;
+}
+.names{
+  font-size:clamp(2.6rem,6vw,4rem);font-weight:300;
+  color:var(--wh);line-height:1.05;letter-spacing:1px;
+}
+.amp{font-style:italic;color:var(--gl);font-size:1.1em;margin:0 .2em}
+.flourish{
+  display:flex;align-items:center;gap:12px;
+  max-width:300px;margin:1.5rem auto;
+}
+.fl-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(196,155,60,.5),transparent)}
+.fl-dot{
+  width:5px;height:5px;background:var(--gl);
+  transform:rotate(45deg);flex-shrink:0;
+}
+.hero-date{
+  font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:4px;
+  color:rgba(255,255,255,.45);text-transform:uppercase;
+}
+.hero-sub{font-style:italic;font-size:.95rem;color:rgba(255,255,255,.38);margin-top:.3rem}
+
+/* ── STATS ── */
+.statsbar{
+  background:var(--b);
+  display:flex;justify-content:center;flex-wrap:wrap;
+}
+.stat{
+  text-align:center;padding:.95rem 2.2rem;
+  border-right:1px solid rgba(255,255,255,.1);
+  flex:1;min-width:110px;
+}
+.stat:last-child{border-right:none}
+.stat-n{display:block;font-size:1.8rem;font-weight:400;color:var(--gl);line-height:1}
+.stat-l{
+  display:block;font-family:'Cinzel',serif;font-size:.55rem;
+  letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;margin-top:4px;
+}
+
+/* ── STICKY CONTROLS ── */
+.controls{
+  background:var(--cr2);border-bottom:1px solid var(--bord);
+  padding:.95rem 2rem;display:flex;gap:10px;align-items:center;
+  flex-wrap:wrap;position:sticky;top:0;z-index:200;
+}
+.search-wrap{position:relative;flex:1;min-width:180px}
+.si{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  color:var(--mul);pointer-events:none;
+}
+.si svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+input[type=text]{
+  width:100%;padding:.5rem .75rem .5rem 2.1rem;
+  font-family:'Lato',sans-serif;font-size:.82rem;font-weight:300;
+  border:1px solid var(--bord);background:var(--wh);color:var(--ink);
+  outline:none;border-radius:2px;transition:border-color .2s;letter-spacing:.3px;
+}
+input[type=text]:focus{border-color:var(--bhi)}
+input[type=text]::placeholder{color:var(--mul)}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.pill{
+  font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:1.5px;
+  text-transform:uppercase;padding:.38rem .85rem;
+  border:1px solid var(--bord);background:transparent;
+  color:var(--mu);cursor:pointer;border-radius:1px;
+  transition:all .18s;white-space:nowrap;
+}
+.pill:hover{border-color:var(--bhi);color:var(--b)}
+.pill.on{background:var(--b);border-color:var(--b);color:var(--wh)}
+
+/* ── VIEW TOGGLE ── */
+.view-toggle{
+  display:flex;gap:3px;margin-left:auto;
+}
+.vtbtn{
+  font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:1px;
+  text-transform:uppercase;padding:.38rem .7rem;
+  border:1px solid var(--bord);background:transparent;
+  color:var(--mu);cursor:pointer;border-radius:1px;
+  transition:all .15s;
+}
+.vtbtn.on{background:var(--b);color:var(--wh);border-color:var(--b)}
+
+/* ── CONTENT WRAPPER ── */
+.content{max-width:1140px;margin:0 auto;padding:2rem 2rem 5rem}
+
+/* ── SECTION ── */
+.section{margin-bottom:2.8rem}
+.sec-head{
+  display:flex;align-items:center;gap:12px;
+  padding-bottom:.7rem;margin-bottom:1.1rem;
+  border-bottom:1px solid var(--bordg);
+}
+.sec-icon{
+  width:26px;height:26px;background:var(--b);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sec-icon svg{width:13px;height:13px;stroke:var(--gl);fill:none;stroke-width:1.8}
+.sec-title{
+  font-family:'Cinzel',serif;font-size:.68rem;
+  letter-spacing:3px;color:var(--b);text-transform:uppercase;flex:1;
+}
+.sec-count{
+  font-family:'Lato',sans-serif;font-size:.7rem;
+  color:var(--mu);font-weight:300;
+}
+.no-results{
+  font-style:italic;color:var(--mu);
+  padding:2rem 0;font-size:.95rem;display:none;
+}
+
+/* ── TABLE NAV ── */
+.table-nav{
+  background:var(--bl3);border-bottom:1px solid var(--bord);
+  padding:.7rem 2rem;display:flex;gap:5px;flex-wrap:wrap;align-items:center;
+}
+.tn-label{
+  font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:2px;
+  color:var(--mu);text-transform:uppercase;margin-right:6px;
+}
+.tbtn{
+  font-family:'Lato',sans-serif;font-size:.7rem;font-weight:300;
+  padding:.28rem .6rem;border:1px solid var(--bord);
+  background:transparent;color:var(--mu);cursor:pointer;border-radius:2px;transition:all .15s;
+}
+.tbtn:hover{background:var(--bl2);color:var(--b)}
+.tbtn.on{background:var(--b);color:var(--wh);border-color:var(--b)}
+
+/* ── CARD GRID ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:9px;
+}
+.grid.list-view{
+  grid-template-columns:1fr;gap:4px;
+}
+
+/* ── GUEST CARD ── */
+.gc{
+  background:var(--wh);
+  border:1px solid var(--bord);
+  border-left:3px solid var(--bl2);
+  padding:.65rem .85rem .65rem .8rem;
+  position:relative;transition:border-left-color .18s,transform .14s;
+  cursor:default;
+}
+.gc:hover{border-left-color:var(--b);transform:translateX(2px)}
+.gc.list-view{
+  display:flex;align-items:baseline;gap:1rem;
+  padding:.45rem .85rem;
+}
+.gc-name{font-size:.97rem;font-weight:400;color:var(--ink2);line-height:1.3}
+.gc-meta{
+  font-family:'Lato',sans-serif;font-size:.67rem;
+  font-weight:300;color:var(--mu);margin-top:2px;
+}
+.gc.list-view .gc-meta{margin-top:0;margin-left:auto;flex-shrink:0}
+.gc-badge{
+  position:absolute;top:7px;right:8px;
+  font-family:'Lato',sans-serif;font-size:.58rem;
+  color:var(--mul);font-weight:300;letter-spacing:.3px;
+}
+.gc.list-view .gc-badge{position:static;margin-left:.5rem;flex-shrink:0}
+
+/* VIP card */
+.gc.vip{
+  background:linear-gradient(135deg,var(--wh) 55%,var(--bl) 100%);
+  border-color:var(--bordg);border-left-color:var(--g);
+}
+.gc.vip:hover{border-left-color:var(--gl)}
+
+/* Principal card (bride/groom) */
+.gc.principal{
+  background:var(--b);border:none;
+  border-left:3px solid var(--gl);
+}
+.gc.principal .gc-name{color:var(--wh);font-size:1.05rem}
+.gc.principal .gc-meta{color:rgba(255,255,255,.55)}
+.gc.principal .gc-badge{color:rgba(255,255,255,.35)}
+
+/* ── TABLE VIEW ── */
+.tables-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:14px;
+}
+.tcard{
+  background:var(--wh);border:1px solid var(--bord);
+  border-top:3px solid var(--b);
+}
+.tcard-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:.85rem 1rem .65rem;border-bottom:1px solid var(--bord);
+}
+.tcard-num{
+  font-family:'Cinzel',serif;font-size:.68rem;
+  letter-spacing:2px;color:var(--b);text-transform:uppercase;
+}
+.tcard-type{
+  font-family:'Lato',sans-serif;font-size:.6rem;
+  color:var(--mul);font-weight:300;font-style:italic;
+}
+.tcard-body{padding:.7rem 1rem .9rem}
+.tcard-body ol{list-style:none;counter-reset:seat}
+.tcard-body li{
+  counter-increment:seat;
+  font-size:.88rem;color:var(--ink2);font-weight:300;
+  padding:3px 0;border-bottom:1px solid rgba(107,26,42,.05);
+  display:flex;align-items:baseline;gap:8px;
+}
+.tcard-body li:last-child{border-bottom:none}
+.tcard-body li::before{
+  content:counter(seat);
+  font-family:'Lato',sans-serif;font-size:.6rem;
+  color:var(--mul);min-width:14px;text-align:right;flex-shrink:0;
+}
+
+/* ── HIDDEN ── */
+.hidden{display:none!important}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--b3);color:rgba(255,255,255,.35);
+  text-align:center;padding:1.4rem 2rem;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;
+}
+footer em{color:var(--gl);opacity:.7;font-style:normal}
+
+@media(max-width:600px){
+  .controls{padding:.75rem 1rem}
+  .content{padding:1.2rem 1rem 4rem}
+  .names{font-size:2.2rem}
+  .stat{padding:.75rem 1rem}
+  .tables-grid{grid-template-columns:1fr}
+  .view-toggle{margin-left:0}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.section{animation:fadeUp .35s ease both}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="corner"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Wedding Celebration</span>
+    <div class="names">Joshua <span class="amp">&</span> Aira Denisse</div>
+    <div class="flourish"><div class="fl-line"></div><div class="fl-dot"></div><div class="fl-line"></div></div>
+    <div class="hero-date">May 2, 2026</div>
+    <div class="hero-sub">Official List of Participants</div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="statsbar">
+  <div class="stat"><span class="stat-n">151</span><span class="stat-l">Total Guests</span></div>
+  <div class="stat"><span class="stat-n">33</span><span class="stat-l">Sponsors</span></div>
+  <div class="stat"><span class="stat-n">16</span><span class="stat-l">Entourage</span></div>
+  <div class="stat"><span class="stat-n">18</span><span class="stat-l">Tables</span></div>
+</div>
+
+<!-- TABLE NAV -->
+<div class="table-nav" id="tableNav">
+  <span class="tn-label">Jump to Table</span>
+  <button class="tbtn" onclick="jumpTable(1)">1</button>
+  <button class="tbtn" onclick="jumpTable(2)">2</button>
+  <button class="tbtn" onclick="jumpTable(3)">3</button>
+  <button class="tbtn" onclick="jumpTable(4)">4</button>
+  <button class="tbtn" onclick="jumpTable(5)">5</button>
+  <button class="tbtn" onclick="jumpTable(6)">6</button>
+  <button class="tbtn" onclick="jumpTable(7)">7</button>
+  <button class="tbtn" onclick="jumpTable(8)">8</button>
+  <button class="tbtn" onclick="jumpTable(9)">9</button>
+  <button class="tbtn" onclick="jumpTable(10)">10</button>
+  <button class="tbtn" onclick="jumpTable(11)">11</button>
+  <button class="tbtn" onclick="jumpTable(12)">12</button>
+  <button class="tbtn" onclick="jumpTable(13)">13</button>
+  <button class="tbtn" onclick="jumpTable(14)">14</button>
+  <button class="tbtn" onclick="jumpTable(15)">15</button>
+  <button class="tbtn" onclick="jumpTable(16)">16</button>
+  <button class="tbtn" onclick="jumpTable(17)">17</button>
+  <button class="tbtn" onclick="jumpTable(18)">18</button>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-wrap">
+    <span class="si"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <input type="text" id="search" placeholder="Search guest name…" oninput="doSearch()">
+  </div>
+  <div class="pills">
+    <button class="pill on" onclick="setFilter('all',this)">All</button>
+    <button class="pill" onclick="setFilter('vip',this)">VIP & Sponsors</button>
+    <button class="pill" onclick="setFilter('entourage',this)">Entourage</button>
+    <button class="pill" onclick="setFilter('family',this)">Family</button>
+    <button class="pill" onclick="setFilter('special',this)">Special</button>
+    <button class="pill" onclick="setFilter('guest',this)">Guests</button>
+    <button class="pill" onclick="setFilter('tables',this)">By Table</button>
+  </div>
+  <div class="view-toggle">
+    <button class="vtbtn on" id="vgrid" onclick="setView('grid')">Grid</button>
+    <button class="vtbtn" id="vlist" onclick="setView('list')">List</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content" id="content">
+
+  <!-- ── BY-ROLE VIEW (default) ── -->
+  <div id="roleView">
+
+    <!-- COUPLE -->
+    <div class="section" data-cat="vip">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <span class="sec-title">The Couple</span>
+      </div>
+      <div class="grid" id="grid-couple">
+        <div class="gc principal" data-name="joshua mendoza" data-cat="vip"><div class="gc-name">Joshua Mendoza</div><div class="gc-meta">Groom</div></div>
+        <div class="gc principal" data-name="aira denisse flores" data-cat="vip"><div class="gc-name">Aira Denisse Flores</div><div class="gc-meta">Bride</div></div>
+      </div>
+    </div>
+
+    <!-- VIP FAMILY -->
+    <div class="section" data-cat="vip">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <span class="sec-title">VIP — Immediate Family</span>
+        <span class="sec-count">Table 1</span>
+      </div>
+      <div class="grid" id="grid-vipfam">
+        <div class="gc vip" data-name="reynaldo mendoza" data-cat="vip"><div class="gc-name">Reynaldo Mendoza</div><div class="gc-meta">Father of the Groom</div><span class="gc-badge">Table 1</span></div>
+        <div class="gc vip" data-name="precilla mendoza" data-cat="vip"><div class="gc-name">Precilla Mendoza</div><div class="gc-meta">Mother of the Groom</div><span class="gc-badge">Table 1</span></div>
+        <div class="gc vip" data-name="analyn flores" data-cat="vip"><div class="gc-name">Analyn Flores</div><div class="gc-meta">Mother of the Bride</div><span class="gc-badge">Table 1</span></div>
+       <div class="gc vip" data-name="angelo denz flores" data-cat="vip"><div class="gc-name">Angelo Denz Flores</div><div class="gc-meta">Sibling of the Bride</div><span class="gc-badge">Table 1</span></div>
+      <div class="gc vip" data-name="jennom pongyan" data-cat="vip"><div class="gc-name">Allen Angolluan</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 1</span></div>
+        <div class="gc vip" data-name="joan mendoza vip2" data-cat="vip"><div class="gc-name">Justiniano Angolluan</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 1</span></div>
+        <div class="gc vip" data-name="jennom pongyan" data-cat="vip"><div class="gc-name">Ceejay Julian</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 1</span></div>
+        <div class="gc vip" data-name="joan mendoza vip2" data-cat="vip"><div class="gc-name">Joan Merana</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 1</span></div>
+        <div class="gc vip" data-name="jennom pongyan" data-cat="vip"><div class="gc-name">Joel Merana</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 1</span></div>
+        
+      </div>
+    </div>
+
+    <!-- SPONSORS TABLE 2 -->
+    <div class="section" data-cat="vip">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <span class="sec-title">Principal Sponsors — Table 2</span>
+        <span class="sec-count">9 sponsors</span>
+      </div>
+      <div class="grid" id="grid-sp2">
+        <div class="gc vip" data-name="alexander duca" data-cat="vip"><div class="gc-name">Alexander Duca</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="allen angolluan" data-cat="vip"><div class="gc-name">Jill Baluyot Buenviaje</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="andrew buenviaje" data-cat="vip"><div class="gc-name">Andrew Buenviaje</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="thea basa" data-cat="vip"><div class="gc-name">Jerick Karganilla Baluyot</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="herminia saet" data-cat="vip"><div class="gc-name">Mitzi martinez</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="jennom pongyan" data-cat="vip"><div class="gc-name">Daniel martinez</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="joan mendoza vip2" data-cat="vip"><div class="gc-name">Marvic Valencia</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="joan mendoza vip2" data-cat="vip"><div class="gc-name">Casey Valencia</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+        <div class="gc vip" data-name="joan mendoza vip2" data-cat="vip"><div class="gc-name">Dallin Agawin</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 2</span></div>
+                 <div class="gc" data-name="sachiko agawin" data-cat="entourage"><div class="gc-name">Sachiko Agawin</div><div class="gc-meta">Bridesmaid</div><span class="gc-badge">Table 2</span></div>
+        
+      </div>
+      </div>
+    </div>
+
+    <!-- SPONSORS TABLE 3 -->
+    <div class="section" data-cat="vip">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <span class="sec-title">Principal Sponsors — Table 3</span>
+        <span class="sec-count">10 sponsors</span>
+      </div>
+      <div class="grid" id="grid-sp3">
+        <div class="gc vip" data-name="alyanna sabatin" data-cat="vip"><div class="gc-name">Alyanna Sabatin</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="amor cruz" data-cat="vip"><div class="gc-name">Jhee Sabatin</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="angelo flores" data-cat="vip"><div class="gc-name">Bryan Basa</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="jerick karganilla baluyot" data-cat="vip"><div class="gc-name">Thea Basa</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="cherish iwase de chavez" data-cat="vip"><div class="gc-name">Cherish Iwase De Chavez</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="jhon kenneth bendoy" data-cat="vip"><div class="gc-name">Wilbert Delos Santos Martinez</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="sachiko agawin" data-cat="vip"><div class="gc-name">Jericho Navarro</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="gregorio villalon" data-cat="vip"><div class="gc-name">Juniora Alquiza</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="sachiko agawin" data-cat="vip"><div class="gc-name">Algie Gesto</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        <div class="gc vip" data-name="gregorio villalon" data-cat="vip"><div class="gc-name">Gail Gesto</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 3</span></div>
+        
+      </div>
+    </div>
+
+    <!-- SPONSORS TABLE 4 -->
+    <div class="section" data-cat="vip">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <span class="sec-title">Principal Sponsors — Table 4</span>
+        <span class="sec-count">9 sponsors</span>
+      </div>
+      <div class="grid" id="grid-sp4">
+        <div class="gc vip" data-name="benedicto saet" data-cat="vip"><div class="gc-name">Joy Cruz</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        <div class="gc vip" data-name="bryan basa" data-cat="vip"><div class="gc-name">Herminia Saet</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        <div class="gc vip" data-name="carl espinola" data-cat="vip"><div class="gc-name">Benedicto Saet</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        <div class="gc vip" data-name="casey valencia" data-cat="vip"><div class="gc-name">Amor Cruz</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        <div class="gc vip" data-name="ceejay julian" data-cat="vip"><div class="gc-name">Ver Cruz</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        <div class="gc vip" data-name="dallin agawin" data-cat="vip"><div class="gc-name">Vera Cruz</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        <div class="gc vip" data-name="denmark lalog" data-cat="vip"><div class="gc-name">Denmark Lalog</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        <div class="gc vip" data-name="franco reyes" data-cat="vip"><div class="gc-name">Franco Reyes</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+        
+        <div class="gc vip" data-name="jhee sabatin" data-cat="vip"><div class="gc-name">Carl Espinola</div><div class="gc-meta">Principal Sponsor</div><span class="gc-badge">Table 4</span></div>
+      </div>
+    </div>
+
+    <!-- GROOMSMEN TABLE 5 -->
+    <div class="section" data-cat="entourage">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <span class="sec-title">Groomsmen</span>
+        <span class="sec-count">Table 5</span>
+      </div>
+      <div class="grid" id="grid-gm ">
+        <div class="gc" data-name="jennom pongyan" data-cat="entourage"><div class="gc-name">Jonathan Mendoza</div><div class="gc-meta">Bestman / Sibling of the Groom</div><span class="gc-badge">Table 5</span></div>
+        <div class="gc" data-name="jericho angolluan" data-cat="entourage"><div class="gc-name">Jericho Angolluan</div><div class="gc-meta">Groomsmen</div><span class="gc-badge">Table 5</span></div>
+        <div class="gc" data-name="jennom pongyan" data-cat="entourage"><div class="gc-name">Jennom Pongyan</div><div class="gc-meta">Groomsmen</div><span class="gc-badge">Table 5</span></div>
+        <div class="gc" data-name="joerick bohayo" data-cat="entourage"><div class="gc-name">Joerick Bohayo</div><div class="gc-meta">Groomsmen</div><span class="gc-badge">Table 5</span></div>
+        <div class="gc" data-name="jhon kenneth bendoy" data-cat="entourage"><div class="gc-name">Jhon Kenneth Bendoy</div><div class="gc-meta">Groomsmen</div><span class="gc-badge">Table 5</span></div>
+        <div class="gc" data-name="gabriel rodriguez" data-cat="entourage"><div class="gc-name">Gabriel Rodriguez</div><div class="gc-meta">Groomsmen</div><span class="gc-badge">Table 5</span></div>
+        <div class="gc" data-name="justin pongyan" data-cat="entourage"><div class="gc-name">Justin Pongyan</div><div class="gc-meta">Groomsmen</div><span class="gc-badge">Table 5</span></div>
+        <div class="gc" data-name="karl daniel ruby" data-cat="entourage"><div class="gc-name">Karl Daniel Ruby</div><div class="gc-meta">Groomsmen</div><span class="gc-badge">Table 5</span></div>
+             <div class="gc" data-name="jeremy palmiano" data-cat="special"><div class="gc-name">Jeremy Palmiano</div><div class="gc-meta">Special Guest / Singer</div><span class="gc-badge">Table 5</span></div></div>
+    </div>
+
+    <!-- BRIDESMAIDS TABLE 6 -->
+    <div class="section" data-cat="entourage">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <span class="sec-title">Bridesmaids</span>
+        <span class="sec-count">Table 6</span>
+      </div>
+      <div class="grid" id="grid-bm">
+        <div class="gc" data-name="aliah mae abelano" data-cat="entourage"><div class="gc-name">Aliah Mae Abelano</div><div class="gc-meta">Bridesmaid</div><span class="gc-badge">Table 6</span></div>
+        <div class="gc" data-name="mae cruz" data-cat="entourage"><div class="gc-name">Joan Mendoza</div><div class="gc-meta">Bridesmaid / Sibling of the Groom</div><span class="gc-badge">Table 6</span></div>
+         <div class="gc" data-name="mae cruz" data-cat="entourage"><div class="gc-name">Mae Cruz</div><div class="gc-meta">Bridesmaid</div><span class="gc-badge">Table 6</span></div>
+        <div class="gc" data-name="gwynette pongyan" data-cat="entourage"><div class="gc-name">Gwynette Pongyan</div><div class="gc-meta">Bridesmaid</div><span class="gc-badge">Table 6</span></div>
+
+        <div class="gc" data-name="bethany emberga" data-cat="entourage"><div class="gc-name">Bethany Emberga</div><div class="gc-meta">Bridesmaid</div><span class="gc-badge">Table 6</span></div>
+        <div class="gc" data-name="jerlyn pongyan" data-cat="entourage"><div class="gc-name">Jerlyn Pongyan</div><div class="gc-meta">Bridesmaid</div><span class="gc-badge">Table 6</span></div>
+        <div class="gc" data-name="ester mendoza" data-cat="entourage"><div class="gc-name">Ester Mendoza</div><div class="gc-meta">Bridesmaid</div><span class="gc-badge">Table 6</span></div>
+      <div class="gc" data-name="elsa wong" data-cat="guest"><div class="gc-name">Barbie Jane Orowa</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 6</span></div>
+      <div class="gc" data-name="elsa wong" data-cat="guest"><div class="gc-name">Ruth Jorge</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 6</span></div>
+      </div>
+    </div>
+
+    <!-- SPECIAL GUESTS TABLE 7 -->
+    <div class="section" data-cat="special">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <span class="sec-title">Special Guests</span>
+        <span class="sec-count">Table 7</span>
+      </div>
+      <div class="grid" id="grid-sg">
+        <div class="gc" data-name="gab cayabyab" data-cat="special"><div class="gc-name">Gab Cayabyab</div><div class="gc-meta">Special Guest / Singer</div><span class="gc-badge">Table 7</span></div>
+        
+        <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Leonardo Martinez</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Cletty Martinez</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Michael Jacob</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Ellerie Jacob</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Jerome Cayabyab</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Dominica Domingo</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Gregorio Villalon</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Josephine Villalon</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 7</span></div>
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 8 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 8</span>
+        <span class="sec-count">Long Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="juliet moreno" data-cat="family"><div class="gc-name">Juliet Moreno</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 8</span></div>
+        <div class="gc" data-name="luis miguel de ono" data-cat="family"><div class="gc-name">Noralene Moreno</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 8</span></div>
+        <div class="gc" data-name="juliet moreno" data-cat="family"><div class="gc-name">John Ivan Moreno</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 8</span></div>
+        <div class="gc" data-name="luis miguel de ono" data-cat="family"><div class="gc-name">Marvin Toledo</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 8</span></div>
+        <div class="gc" data-name="juliet moreno" data-cat="family"><div class="gc-name">Kit Balasa</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 8</span></div>
+        <div class="gc" data-name="luis miguel de ono" data-cat="family"><div class="gc-name">Princess Lunday</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 8</span></div>
+        
+        <div class="gc" data-name="pacificojr detoyato" data-cat="guest"><div class="gc-name">Morian Cruz</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 8</span></div>
+                <div class="gc" data-name="soi elevancione" data-cat="guest"><div class="gc-name">Andrei Placido</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 8</span></div>
+        <div class="gc" data-name="soi elevancione" data-cat="guest"><div class="gc-name">Josie Placido</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 8</span></div>
+        
+        <div class="gc" data-name="soi elevancione" data-cat="guest"><div class="gc-name">Roni Placido</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 8</span></div>
+    
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 9 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 9</span>
+        <span class="sec-count">Long Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="noralene moreno" data-cat="family"><div class="gc-name">Luis Miguel De Ono</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 9</span></div>
+        <div class="gc" data-name="luna marie de ono" data-cat="family"><div class="gc-name">Luna Marie De Ono</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 9</span></div>
+         <div class="gc" data-name="noralene moreno" data-cat="family"><div class="gc-name">Pedrito De Ono</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 9</span></div>
+        <div class="gc" data-name="luna marie de ono" data-cat="family"><div class="gc-name">Elizabeth De Ono</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 9</span></div>
+         <div class="gc" data-name="noralene moreno" data-cat="family"><div class="gc-name">Angelica Piando</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 9</span></div>
+        <div class="gc" data-name="luna marie de ono" data-cat="family"><div class="gc-name">Felix Delos Santos</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 9</span></div>
+        <div class="gc" data-name="luna marie de ono" data-cat="family"><div class="gc-name">Jason Delos Santos</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 9</span></div>
+    
+    
+        <div class="gc" data-name="ben wong" data-cat="guest"><div class="gc-name">Ashly Bongbong</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 9</span></div>
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 10 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 10</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="joerick bohayo t10" data-cat="guest"><div class="gc-name">Pacifico Jr Detoyato</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 10</span></div>
+        <div class="gc" data-name="gwynette pongyan t10" data-cat="guest"><div class="gc-name">Veron Atienza</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 10</span></div>
+        <div class="gc" data-name="josephine villalon" data-cat="guest"><div class="gc-name">Joslyn Rodriguez</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 10</span></div>
+        <div class="gc" data-name="gwynette pongyan t10" data-cat="guest"><div class="gc-name">Mariana Detoyato</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 10</span></div>
+        <div class="gc" data-name="josephine villalon" data-cat="guest"><div class="gc-name">Ashley Gesto</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 10</span></div>
+       <div class="gc" data-name="gwynette pongyan t10" data-cat="guest"><div class="gc-name">Atasha Gesto</div><div class="gc-meta">Birthday Celebrant / Guest</div><span class="gc-badge">Table 10</span></div>
+        <div class="gc" data-name="josephine villalon" data-cat="guest"><div class="gc-name">Henry Navarro</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 10</span></div>
+       <div class="gc" data-name="gwynette pongyan t10" data-cat="guest"><div class="gc-name">James Sales</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 10</span></div>
+       
+       
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 11 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 11</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="mariana detoyato" data-cat="guest"><div class="gc-name">Leah Llorera</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+        <div class="gc" data-name="gladys martinez" data-cat="guest"><div class="gc-name">Anne Baluyot</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+        <div class="gc" data-name="mariana detoyato" data-cat="guest"><div class="gc-name">Amber Martinez</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+        <div class="gc" data-name="gladys martinez" data-cat="guest"><div class="gc-name">Gladys Martinez</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+        <div class="gc" data-name="mariana detoyato" data-cat="guest"><div class="gc-name">Wilfred Emberga</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+        <div class="gc" data-name="gladys martinez" data-cat="guest"><div class="gc-name">Marites Emberga</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+        <div class="gc" data-name="mariana detoyato" data-cat="guest"><div class="gc-name">Janina Baluyot Bulseco</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+        <div class="gc" data-name="gladys martinez" data-cat="guest"><div class="gc-name">Jethro Bulseco</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 11</span></div>
+       
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 12 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 12</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Elvira Mendoza</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 12</span></div>
+        <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Mariam Alabado</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 12</span></div>
+        <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Mark Degala</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 12</span></div>
+        <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Kim Yharence Alabado</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 12</span></div>
+        <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Yannah Kate Alabado</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 12</span></div>
+        <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Yohanahh Alabado</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 12</span></div>
+         <div class="gc" data-name="ester mendoza t14" data-cat="guest"><div class="gc-name">Joshua Merana</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 12</span></div>
+        <div class="gc" data-name="cletty martinez" data-cat="guest"><div class="gc-name">Jodi Merana</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 12</span></div>
+        <div class="gc" data-name="ester mendoza t14" data-cat="guest"><div class="gc-name">Jonas Merana</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 12</span></div>
+
+        
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 13 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 13</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+       
+        <div class="gc" data-name="maritess emberga" data-cat="guest"><div class="gc-name">Aljie Lugana</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 13</span></div>
+        <div class="gc" data-name="jenlyn cabalonga" data-cat="guest"><div class="gc-name">Rie Lee</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 13</span></div>
+        <div class="gc" data-name="maritess emberga" data-cat="guest"><div class="gc-name">Lehi Jimenez</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 13</span></div>
+        <div class="gc" data-name="jenlyn cabalonga" data-cat="guest"><div class="gc-name">Ace San Pedro</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 13</span></div>
+      <div class="gc" data-name="maritess emberga" data-cat="guest"><div class="gc-name">Marvie San Pedro</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 13</span></div>
+        <div class="gc" data-name="jenlyn cabalonga" data-cat="guest"><div class="gc-name">Rogel Villapaz</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 13</span></div>
+        <div class="gc" data-name="jenlyn cabalonga" data-cat="guest"><div class="gc-name">Hyacinth Villapaz</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 13</span></div>
+      
+
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 14 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 14</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="ester mendoza t14" data-cat="guest"><div class="gc-name">Althea Atienza</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+        <div class="gc" data-name="cletty martinez" data-cat="guest"><div class="gc-name">Shem Villalon</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+        <div class="gc" data-name="ester mendoza t14" data-cat="guest"><div class="gc-name">Jennifer Sabado</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+        <div class="gc" data-name="cletty martinez" data-cat="guest"><div class="gc-name">Sariah Villalon</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+        <div class="gc" data-name="ester mendoza t14" data-cat="guest"><div class="gc-name">Justine Angolluan</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+        <div class="gc" data-name="cletty martinez" data-cat="guest"><div class="gc-name">Jocelyn Mercado</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+        <div class="gc" data-name="jenalyn monares lico" data-cat="guest"><div class="gc-name">Jenalyn Monares Lico</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+        <div class="gc" data-name="jenalyn monares lico" data-cat="guest"><div class="gc-name">Didith Alquiza</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 14</span></div>
+      </div>
+        
+    </div>
+
+    <!-- GUESTS TABLE 15 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 15</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="mae cruz t15" data-cat="guest"><div class="gc-name">Wilson Feria</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 15</span></div>
+        <div class="gc" data-name="ellerie jacob" data-cat="guest"><div class="gc-name">Jaymar Cervantes</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 15</span></div>
+        <div class="gc" data-name="ashly bongbong" data-cat="guest"><div class="gc-name">Yumika Juko</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 15</span></div>
+        <div class="gc" data-name="atasha gesto" data-cat="guest"><div class="gc-name">Prince Hyrum Guillermo</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 15</span></div>
+        <div class="gc" data-name="maden francia" data-cat="guest"><div class="gc-name">Mia Guillermo</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 15</span></div>
+        <div class="gc" data-name="josie placido" data-cat="guest"><div class="gc-name">John Rhio Milar</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 15</span></div>
+        <div class="gc" data-name="jodi merana" data-cat="guest"><div class="gc-name">Rolando Sanchez</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 15</span></div>
+        
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 16 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 16</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="casey valencia t16" data-cat="guest"><div class="gc-name">Elsa Wong</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+        <div class="gc" data-name="ceejay julian t16" data-cat="guest"><div class="gc-name">Ben Wong</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+        <div class="gc" data-name="carl espinola t16" data-cat="guest"><div class="gc-name">Laura Doza</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+        <div class="gc" data-name="jeremy palmiano t16" data-cat="guest"><div class="gc-name">Noriel Elevancione</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+        <div class="gc" data-name="barbie jane orowa" data-cat="guest"><div class="gc-name">Soi Elevancione</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+        <div class="gc" data-name="jerome cayabyab t16" data-cat="guest"><div class="gc-name">Belen V. Madrigalejos</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+        <div class="gc" data-name="roni placido" data-cat="guest"><div class="gc-name">Edgar Madrigalejos</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+        <div class="gc" data-name="jenalyn monares lico" data-cat="guest"><div class="gc-name">Maden Francia</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 16</span></div>
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 17 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Guests — Table 17</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Jack Emmanuel Campos</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 17</span></div>
+         <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Jeneth Camania</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 17</span></div>
+          <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Julima Camania Campos</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 17</span></div>
+           <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Vilma Baron Camania</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 17</span></div>
+            <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Vince Baron Camania</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 17</span></div>
+             <div class="gc" data-name="barbie jane orowa" data-cat="guest"><div class="gc-name">Jenlyn Cabalonga</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 17</span></div>
+        <div class="gc" data-name="jerome cayabyab t16" data-cat="guest"><div class="gc-name">Brian Cedric Ibay</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 17</span></div>
+               <div class="gc" data-name="kit balasa" data-cat="family"><div class="gc-name">Nhiel Caloza</div><div class="gc-meta">Family / Relative</div><span class="gc-badge">Table 17</span></div>
+      </div>
+    </div>
+
+    <!-- GUESTS TABLE 18 -->
+    <div class="section" data-cat="guest">
+      <div class="sec-head">
+        <div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <span class="sec-title">Photo/Videographers — Table 18</span>
+        <span class="sec-count">Round Table</span>
+      </div>
+      <div class="grid">
+        <div class="gc" data-name="casey valencia t16" data-cat="guest"><div class="gc-name">Allan John Olivete</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 18</span></div>
+        <div class="gc" data-name="ceejay julian t16" data-cat="guest"><div class="gc-name">Jrme Ocmp</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 18</span></div>
+        <div class="gc" data-name="carl espinola t16" data-cat="guest"><div class="gc-name">Ericson Casiquin</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 18</span></div>
+        <div class="gc" data-name="jeremy palmiano t16" data-cat="guest"><div class="gc-name">Wayne Fonseca</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 18</span></div>
+        <div class="gc" data-name="barbie jane orowa" data-cat="guest"><div class="gc-name">Angelo Santiago</div><div class="gc-meta">Guest</div><span class="gc-badge">Table 18</span></div>
+ 
+      </div>
+    </div>
+
+    <div class="no-results" id="noResults">No guests found matching your search.</div>
+
+  </div><!-- end roleView -->
+
+  <!-- ── TABLE VIEW ── -->
+  <div id="tableView" class="hidden">
+    <div class="tables-grid" id="tablesGrid"></div>
+  </div>
+
+</div><!-- end content -->
+
+<footer>
+  <em>Joshua &amp; Aira Denisse</em> &nbsp;·&nbsp; May 2, 2026 &nbsp;·&nbsp; 142 Guests &nbsp;·&nbsp; All Rights Reserved
+</footer>
+
+<script>
+// ── DATA: tables ──
+const tables = {
+1:{type:'Long Table — VIP',names:['Reynaldo Mendoza','Precilla Mendoza','Analyn Flores','Angelo Flores','Allen Angolluan','Justiniano Angolluan','Joan Merena','Joel Merana','Ceejay Julian']},
+
+2:{type:'Long Table — VIP',names:['Alexander Duca','Andrew Buenviaje','Jill Baluyot Buenviaje','Jerick Karganilla Baluyot','Mitzi Martinez','Daniel Martinez','Dallin Agawin','Marvic Valencia','Casey Valencia','Sachiko Agawin']},
+
+3:{type:'Long Table — VIP',names:['Bryan Basa','Thea Basa','Wilbert Delos Santos Martinez','Cherish Iwase De Chavez','Alyanna Sabatin','Jhee Sabatin','Jericho Navarro','Juniora Alquiza','Algie Gesto','Gail Gesto']},
+
+4:{type:'Long Table — VIP',names:['Joy Cruz','Herminia Saet','Benedicto Saet','Amor Cruz','Ver Cruz','Vera Cruz','Denmark Lalog','Franco Reyes','Carl Espinola']},
+
+5:{type:'Long Table — Groomsmen / Special Guest',names:['Jonathan Mendoza','Jennom Pongyan','Joerick Bohayo','Jhon Kenneth Bendoy','Gabriel Rodriguez','Justin Pongyan','Karl Daniel Ruby','Jericho Angolluan','Jeremy Palmiano']},
+
+6:{type:'Long Table — Bridesmaids / Special Guest',names:['Aliah Mae Abelano','Joan Mendoza','Gwynette Pongyan','Bethany Emberga','Jerlyn Pongyan','Ester Mendoza','Mae Cruz','Barbie Jane Orowa','Ruth Jorge']},
+
+7:{type:'Long Table — Special Guests',names:['Leonardo Martinez','Michael Jacob','Josephine Villalon','Gregorio Villalon','Gab Cayabyab','Cletty Martinez','Ellerie Jacob','Jerome Cayabyab','Dominicia Domingo']},
+
+8:{type:'Round Table',names:['Juliet Moreno','Noralene Moreno','John Ivan Moreno','Marvin Toledo','Kit Balasa','Princess Lunday','Morian Cruz','Andrei Placido','Josie Placido','Roni Placido']},
+
+9:{type:'Round Table',names:['Luis Miguel De Ono','Luna Marie De Ono','Pedrito De Ono','Elizabeth De Ono','Angelica Piando','Felix Delos Santos','Jason Delos Santos','Ashly Bongbong']},
+
+10:{type:'Round Table',names:['Pacificojr Detoyato','Veron Atienza','Joslyn Rodriguez','Mariana Detoyato','Ashley Gesto','Atasha Gesto','Henry Navarro','James Sales']},
+
+11:{type:'Round Table',names:['Leah Llorera','Anne Baluyot','Amber Martinez','Gladys Martinez','Wilfred Emberga','Maritess Emberga','Janina Baluyot Bulseco','Jethro Bulseco']},
+
+12:{type:'Round Table',names:['Elvira Mendoza','Mariam Alabado','Mark Degala','Kim Yharence Alabado','Yannah Kate Alabado','Yohannah Alabado','Joshua Merena','Jodi Merana','Jonas Merana']},
+
+13:{type:'Round Table',names:['Aljie Lugana','Rie Lee','Lehi Jimenez','Ace San Pedro','Marvie San Pedro','Rogel Villapaz','Hyacinth Villapaz']},
+
+14:{type:'Round Table',names:['Althea Atienza','Shem Villalon','Jennifer Sabado','Sariah Villaon','Justine Angolluan','Jocelyn Mercado','Jenalyn Monares Lico','Didith Alquiza']},
+
+15:{type:'Round Table',names:['Willson Feria','Jaymar Cervantes','Yumika Juko','Prince Hyrum Guillermo','Mia Guillermo','Rhio Milar','Rolando Sanchez']},
+
+16:{type:'Round Table',names:['Elsa Wong','Ben Wong','Laura Doza','Noriel Elevancione','Soi Elevancione','Belen V. Madrigalejos','Edgar Madrigalejos','Maden Francia']},
+
+17:{type:'Round Table',names:['Jack Emmanuel Campos','Jeneth Camania','Julima Camania Campos','Vilma Baron Camania','Vince Baron Camania','Jenlyn Cabalonga','Brian Cedric Ibay','Nhiel Caloza']},
+
+18:{type:'Round Table',names:['Allan John Olivete','Ericson Casiquin','Angelo Santiago','Wayne Fronseca','Jrme Ocmp']}
+};
+
+// ── Build table view ──
+function buildTableView(){
+  const g=document.getElementById('tablesGrid');
+  g.innerHTML='';
+  Object.entries(tables).forEach(([num,t])=>{
+    const c=document.createElement('div');
+    c.className='tcard';
+    c.id='table-'+num;
+    c.innerHTML=`<div class="tcard-head"><span class="tcard-num">Table ${num}</span><span class="tcard-type">${t.type}</span></div>
+    <div class="tcard-body"><ol>${t.names.map(n=>`<li>${n}</li>`).join('')}</ol></div>`;
+    g.appendChild(c);
+  });
+}
+buildTableView();
+
+// ── State ──
+let activeFilter='all';
+let activeView='grid';
+
+// ── Filter ──
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('tableNav').style.display = f==='tables'?'flex':'flex';
+
+  const roleView=document.getElementById('roleView');
+  const tableView=document.getElementById('tableView');
+
+  if(f==='tables'){
+    roleView.classList.add('hidden');
+    tableView.classList.remove('hidden');
+  } else {
+    roleView.classList.remove('hidden');
+    tableView.classList.add('hidden');
+    doSearch();
+  }
+}
+
+// ── Search ──
+function doSearch(){
+  if(activeFilter==='tables') return;
+  const q=document.getElementById('search').value.toLowerCase().trim();
+  const sections=document.querySelectorAll('.section');
+  let anyVisible=false;
+
+  sections.forEach(sec=>{
+    const secCat=sec.getAttribute('data-cat');
+    const cards=sec.querySelectorAll('.gc');
+    let secHasVisible=false;
+
+    cards.forEach(card=>{
+      const name=card.getAttribute('data-name')||'';
+      const cat=card.getAttribute('data-cat')||'';
+      const matchFilter=activeFilter==='all'||cat===activeFilter||(activeFilter==='vip'&&cat==='vip')||(activeFilter==='entourage'&&cat==='entourage')||(activeFilter==='family'&&cat==='family')||(activeFilter==='special'&&cat==='special')||(activeFilter==='guest'&&cat==='guest');
+      const matchSearch=!q||name.includes(q)||card.querySelector('.gc-name').textContent.toLowerCase().includes(q);
+      const show=matchFilter&&matchSearch;
+      card.classList.toggle('hidden',!show);
+      if(show) secHasVisible=true;
+    });
+
+    // section filter
+    const secMatch=activeFilter==='all'||secCat===activeFilter;
+    sec.classList.toggle('hidden',!secHasVisible||!secMatch);
+    if(secHasVisible&&secMatch) anyVisible=true;
+  });
+
+  document.getElementById('noResults').style.display=anyVisible?'none':'block';
+}
+
+// ── View toggle ──
+function setView(v){
+  activeView=v;
+  document.getElementById('vgrid').classList.toggle('on',v==='grid');
+  document.getElementById('vlist').classList.toggle('on',v==='list');
+  document.querySelectorAll('.grid').forEach(g=>{
+    g.classList.toggle('list-view',v==='list');
+  });
+  document.querySelectorAll('.gc').forEach(c=>{
+    c.classList.toggle('list-view',v==='list');
+  });
+}
+
+// ── Jump to table ──
+function jumpTable(n){
+  setFilter('tables',document.querySelector('.pill'));
+  // fake activate tables pill
+  document.querySelectorAll('.pill').forEach(p=>{
+    p.classList.toggle('on',p.getAttribute('onclick')&&p.getAttribute('onclick').includes("'tables'"));
+  });
+  document.getElementById('roleView').classList.add('hidden');
+  document.getElementById('tableView').classList.remove('hidden');
+  setTimeout(()=>{
+    const el=document.getElementById('table-'+n);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  },50);
+}
+</script>
+</body>
+</html>
